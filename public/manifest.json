@@ -2,12 +2,12 @@
   "name": "Njaro Home - VICOBA Management",
   "short_name": "Njaro Home",
   "description": "Growing Together - Digital platform for Tanzanian savings groups (VICOBA, Vikoba, Youth & Community Groups)",
-  "start_url": "/",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1769aa",
   "orientation": "portrait-primary",
   "icons": [
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

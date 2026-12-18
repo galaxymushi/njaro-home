@@ -19,6 +19,7 @@ export default defineConfig(async ({ mode }) => {
 
   return {
     plugins,
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/njaro-home/' : '/',
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,
   };
