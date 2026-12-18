@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useRef, ReactNode } from 'react';
 import supabase from '../lib/supabase';
 import type { Session, User } from '@supabase/supabase-js';
 
@@ -35,9 +35,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const loadedForRef = useRef<string | null>(null);
 
   const loadProfile = async (u: User | null) => {
-    if (!u) { setProfile(null); return; }
+    if (u && loadedForRef.current === u.id) return;
+    if (!u) { loadedForRef.current = null; setProfile(null); return; }
+    loadedForRef.current = u.id;
     try {
       const res = await fetch(`/api/members?id=${u.id}`);
       const data = await res.json();
@@ -67,7 +70,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const refreshProfile = async () => { await loadProfile(user); };
+  const refreshProfile = async () => { loadedForRef.current = null; await loadProfile(user); };
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
