@@ -11,7 +11,6 @@ export default function Login() {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [inviteCode, setInviteCode] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
@@ -42,17 +41,15 @@ export default function Login() {
     setNotice('');
     if (!email || !password) { setError('Tafadhali jaza sehemu zote'); return; }
     if (password.length < 6) { setError('Nenosiri linapaswa kuwa na herufi angalau 6'); return; }
-    if (isSignUp && !inviteCode.trim()) { setError('Weka nambari ya mwaliko uliyopewa na kiongozi.'); return; }
     setLoading(true);
     try {
       if (isSignUp) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: {
+                        options: {
             data: {
               full_name: fullName || email.split('@')[0],
-              invite_code: inviteCode.trim().toUpperCase(),
             },
           },
         });
@@ -135,10 +132,6 @@ export default function Login() {
                     <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-[var(--text-dim)]" />
                     <input value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Jina Kamili" className="w-full pl-11 pr-4 py-3 rounded-2xl glass-solid outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
                   </div>
-                  <label className="block text-xs font-semibold text-[var(--text-dim)]">
-                    Nambari ya mwaliko
-                    <input required value={inviteCode} onChange={e => setInviteCode(e.target.value.toUpperCase())} placeholder="Weka nambari uliyopewa na kiongozi" className="mt-1 w-full rounded-2xl glass-solid px-4 py-3 text-sm text-[var(--text)] outline-none focus:ring-2 focus:ring-blue-500" />
-                  </label>
                 </>
               )}
               <div className="relative">
