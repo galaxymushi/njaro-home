@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+:root {
+  --bg: #f4f8fd;
+  --bg-elev: #ffffff;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --border: rgba(15, 41, 82, 0.1);
+  --text: #0a1a33;
+  --text-dim: #52678c;
+  --primary: #1456c9;
+  --primary-light: #3b7bef;
+  --gold: #1456c9;
+  --terracotta: #0a3fa0;
+  --danger: #d64545;
+  --shadow: 0 8px 32px rgba(20, 60, 140, 0.08);
+}
+
+.dark {
+  --bg: #060c18;
+  --bg-elev: #0b1526;
+  --surface: rgba(18, 34, 58, 0.55);
+  --surface-solid: #0f1e34;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #eef4ff;
+  --text-dim: #93a8cc;
+  --primary: #3b82f6;
+  --primary-light: #7ab0ff;
+  --gold: #60a5fa;
+  --terracotta: #93c5fd;
+  --danger: #f16060;
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 8%, rgba(59, 130, 246, 0.14), transparent 45%),
+    radial-gradient(circle at 90% 20%, rgba(20, 86, 201, 0.10), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(10, 63, 160, 0.08), transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.glass-solid {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--primary); opacity: 0.4; border-radius: 8px; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeInUp 0.5s ease both; }
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 0.6;
+}
