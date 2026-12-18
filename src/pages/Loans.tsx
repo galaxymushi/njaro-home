@@ -11,9 +11,9 @@ import { formatTZS, formatDate } from '../lib/format';
 export default function Loans() {
   const { profile } = useAuth();
   const groupId = profile?.group_id;
-  // Only the Chairperson (leader) can approve or reject loan applications —
-  // this is a governance decision, not a technical/admin task.
-  const canApprove = profile?.role === 'leader';
+  // The Chairperson (leader) and the Administrator can approve or reject
+  // loan applications.
+  const canApprove = ['leader', 'admin'].includes(profile?.role || '');
   const canRecordPayment = ['leader', 'treasurer'].includes(profile?.role || '');
   const isMember = profile?.role === 'member';
 

@@ -1,23 +1,25 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { AppProvider } from './contexts/AppContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Layout from './components/Layout';
 import Loader from './components/Loader';
-import Login from './pages/Login';
-import LeadershipDashboard from './pages/LeadershipDashboard';
-import MemberDashboard from './pages/MemberDashboard';
-import Members from './pages/Members';
-import Savings from './pages/Savings';
-import Loans from './pages/Loans';
-import Meetings from './pages/Meetings';
-import Finance from './pages/Finance';
-import Reports from './pages/Reports';
-import Notifications from './pages/Notifications';
-import Scan from './pages/Scan';
-import Settings from './pages/Settings';
-import Dues from './pages/Dues';
-import LandingPage from './pages/LandingPage';
+
+const Login = lazy(() => import('./pages/Login'));
+const LeadershipDashboard = lazy(() => import('./pages/LeadershipDashboard'));
+const MemberDashboard = lazy(() => import('./pages/MemberDashboard'));
+const Members = lazy(() => import('./pages/Members'));
+const Savings = lazy(() => import('./pages/Savings'));
+const Loans = lazy(() => import('./pages/Loans'));
+const Meetings = lazy(() => import('./pages/Meetings'));
+const Finance = lazy(() => import('./pages/Finance'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Notifications = lazy(() => import('./pages/Notifications'));
+const Scan = lazy(() => import('./pages/Scan'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Dues = lazy(() => import('./pages/Dues'));
+const LandingPage = lazy(() => import('./pages/LandingPage'));
 
 const LEADERSHIP_ROLES = ['admin', 'leader', 'treasurer', 'secretary'];
 const TREASURY_ROLES = ['leader', 'treasurer'];
@@ -38,20 +40,22 @@ function AppRoutes() {
   if (loading) return <Loader full label="Inaanzisha Njaro Home..." />;
 
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/" element={<HomeRoute />} />
-      <Route path="/members" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Members /></Layout></ProtectedRoute>} />
-      <Route path="/savings" element={<ProtectedRoute><Layout><Savings /></Layout></ProtectedRoute>} />
-      <Route path="/dues" element={<ProtectedRoute allowedRoles={TREASURY_ROLES}><Layout><Dues /></Layout></ProtectedRoute>} />
-      <Route path="/loans" element={<ProtectedRoute><Layout><Loans /></Layout></ProtectedRoute>} />
-      <Route path="/meetings" element={<ProtectedRoute><Layout><Meetings /></Layout></ProtectedRoute>} />
-      <Route path="/finance" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Finance /></Layout></ProtectedRoute>} />
-      <Route path="/reports" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Reports /></Layout></ProtectedRoute>} />
-      <Route path="/notifications" element={<ProtectedRoute><Layout><Notifications /></Layout></ProtectedRoute>} />
-      <Route path="/scan" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Scan /></Layout></ProtectedRoute>} />
-      <Route path="/settings" element={<ProtectedRoute><Layout><Settings /></Layout></ProtectedRoute>} />
-    </Routes>
+    <Suspense fallback={<Loader full label="Inapakia..." />}>
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<HomeRoute />} />
+        <Route path="/members" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Members /></Layout></ProtectedRoute>} />
+        <Route path="/savings" element={<ProtectedRoute><Layout><Savings /></Layout></ProtectedRoute>} />
+        <Route path="/dues" element={<ProtectedRoute allowedRoles={TREASURY_ROLES}><Layout><Dues /></Layout></ProtectedRoute>} />
+        <Route path="/loans" element={<ProtectedRoute><Layout><Loans /></Layout></ProtectedRoute>} />
+        <Route path="/meetings" element={<ProtectedRoute><Layout><Meetings /></Layout></ProtectedRoute>} />
+        <Route path="/finance" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Finance /></Layout></ProtectedRoute>} />
+        <Route path="/reports" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Reports /></Layout></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Layout><Notifications /></Layout></ProtectedRoute>} />
+        <Route path="/scan" element={<ProtectedRoute allowedRoles={LEADERSHIP_ROLES}><Layout><Scan /></Layout></ProtectedRoute>} />
+        <Route path="/settings" element={<ProtectedRoute><Layout><Settings /></Layout></ProtectedRoute>} />
+      </Routes>
+    </Suspense>
   );
 }
 
